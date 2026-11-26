@@ -60,22 +60,22 @@ class Repo(unittest.TestCase):
     def test_plugin_manifest_points_at_the_root_skills(self):
         with open(os.path.join(ROOT, ".claude-plugin", "plugin.json")) as fh:
             plugin = json.load(fh)
-        self.assertEqual(plugin["name"], "day-trader-skill")
+        self.assertEqual(plugin["name"], "nvoibra-day-trader")
         self.assertEqual(plugin["skills"], "./")
         self.assertEqual(plugin["description"], ABOUT)
         with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json")) as fh:
             market = json.load(fh)
-        self.assertEqual(market["name"], "day-trader-skill")
-        self.assertEqual(market["plugins"][0]["name"], "day-trader-skill")
+        self.assertEqual(market["name"], "nvoibra-day-trader")
+        self.assertEqual(market["plugins"][0]["name"], "nvoibra-day-trader")
 
     def test_readme_carries_the_reel_copy(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
             readme = " ".join(fh.read().split())
-        self.assertTrue(readme.startswith("# The Day Trader skill"))
+        self.assertTrue(readme.startswith("# nvoibra day trader"))
         for line in (ABOUT,
-                     "https://github.com/Jakeschincariol/day-trader-skill install skill",
-                     "/plugin marketplace add Jakeschincariol/day-trader-skill",
-                     "/plugin install day-trader-skill@day-trader-skill",
+                     "https://github.com/nvoibra/nvoibra-day-trader install skill",
+                     "/plugin marketplace add nvoibra/nvoibra-day-trader",
+                     "/plugin install nvoibra-day-trader@nvoibra-day-trader",
                      "## Fine print"):
             self.assertIn(line, readme)
         for s in SKILLS:
@@ -88,7 +88,7 @@ class Repo(unittest.TestCase):
             rel = os.path.relpath(path, ROOT)
             if not rel.startswith(os.path.join("tests", "fixtures")):  # fixtures are real data, kept as published
                 self.assertNotIn("\u2014", text, rel)
-            self.assertNotIn("jakeschincariol" + "@" + "gmail.com", text, rel)  # built, so this file passes too
+            self.assertNotRegex(text, r"[\w.]+" + "@" + r"gmail\.com", rel)  # no personal emails
 
     def test_no_v1_only_skill_is_left_behind(self):
         for path in every_text_file():
